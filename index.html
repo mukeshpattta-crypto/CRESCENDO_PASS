@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D7141C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pass Desk">
+<title>Crescendo Pass Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#1E0305;--surf:#2E0A0D;--line:#5A1A1F;--mut:#E8C7C9;--y:#F2E816;--red:#D7141C;--mar:#3D0609;--grn:#15803D;--ok:#4ADE80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+#app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.hidden{display:none!important}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}
+header.top img{height:34px}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tt b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:1px;line-height:1.1}
+.tt span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--bg);background:var(--y);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:none;background:var(--surf);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+main{flex:1;display:flex;flex-direction:column}
+.view{flex:1;display:flex;flex-direction:column;gap:16px;padding:18px 18px 24px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.hint{font-size:12px;color:var(--mut);font-weight:400}
+.inp{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:#fff;padding:0 14px}
+textarea.inp{padding:10px 14px;resize:vertical;min-height:70px}
+.inp:focus{outline:2px solid var(--y);outline-offset:1px}
+.inp::placeholder{color:#B98E91}
+select.inp{appearance:none;-webkit-appearance:none}
+.row{display:flex;gap:10px}
+.row>*{flex:1 1 0;min-width:0}
+.seg{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;background:var(--surf);color:#fff;border:1.5px solid var(--line);cursor:pointer}
+.seg b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;letter-spacing:1px}
+.seg span{font-size:12px;line-height:1.35}
+.seg.on{background:var(--y);color:var(--bg);border-color:var(--y)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:50px;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:#fff;font-size:26px;cursor:pointer}
+.step output{flex:1;text-align:center;font-family:Anton,sans-serif;font-size:34px;color:var(--y)}
+.btn{min-height:54px;border-radius:16px;border:none;background:var(--y);color:var(--bg);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;padding:0 16px;text-decoration:none}
+.btn.ghost{background:var(--surf);color:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:600;min-height:48px}
+.btn.green{background:var(--grn);color:#fff}
+.btn.redb{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5}
+nav#nav{position:sticky;bottom:0;display:flex;padding:6px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#170203}
+nav#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer}
+nav#nav button.on{color:var(--y);font-weight:700}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--surf);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.stat b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--y)}
+.stat span{font-size:12px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--y);color:var(--bg);border-color:var(--y)}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.badge{font-size:10px;font-weight:700;letter-spacing:1px;border-radius:6px;padding:2px 6px;border:1px solid var(--mut);color:var(--mut)}
+.badge.vip{background:var(--y);color:var(--bg);border-color:var(--y)}
+.badge.x{background:#555;color:#fff;border-color:#555}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--mut);flex-shrink:0;display:inline-block}
+.dot.in{background:var(--ok);border-color:var(--ok)}
+.muted{color:var(--mut);font-size:12px}
+.banner{padding:30px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.banner .circ{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.banner h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:40px;letter-spacing:2px;line-height:1}
+.banner p{margin:0;font-weight:600}
+.remark{background:var(--y);color:var(--bg);border-radius:16px;padding:14px 16px;display:flex;gap:12px}
+.remark b{font-size:12px;letter-spacing:1px}
+.big{font-family:Anton,sans-serif;font-size:30px;color:var(--y);line-height:1.1}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.k{font-size:12px;color:var(--mut)}
+.v{font-size:15px;font-weight:600}
+.cam{position:relative;border-radius:24px;background:#0B0102;border:1.5px solid var(--line);overflow:hidden;aspect-ratio:3/4;max-height:52vh;display:flex;align-items:center;justify-content:center}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:relative;width:62%;aspect-ratio:1;pointer-events:none}
+.frame i{position:absolute;width:44px;height:44px;border:5px solid var(--y)}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:18px}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:18px}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:18px}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:18px}
+.frame em{position:absolute;left:10px;right:10px;top:50%;height:3px;background:var(--red);box-shadow:0 0 14px var(--red);animation:sweep 2s ease-in-out infinite alternate}
+@keyframes sweep{from{top:12%}to{top:88%}}
+@media (prefers-reduced-motion:reduce){.frame em{animation:none}}
+.camtxt{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:600;font-size:14px;text-shadow:0 1px 4px #000}
+#camStart{position:absolute;z-index:2}
+#torch{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.15);z-index:2}
+.pin{display:flex;gap:18px;justify-content:center}
+.pin i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut)}
+.pin i.f{background:var(--y);border-color:var(--y)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.keys button{height:62px;border-radius:14px;border:none;background:var(--surf);color:#fff;font-size:24px;font-weight:600;cursor:pointer}
+.keys button:active{background:var(--line)}
+.hero{background:var(--red);padding:calc(26px + env(safe-area-inset-top)) 22px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:5px solid var(--y)}
+.hero img{width:230px;max-width:70%}
+.hero b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:4px}
+.demo{background:var(--y);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+#passImg{width:100%;max-width:360px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.5);align-self:center}
+#toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#toast.err{background:var(--red);color:#fff}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:center;justify-content:center}
+#busy div{width:52px;height:52px;border-radius:50%;border:5px solid var(--surf);border-top-color:var(--y);animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#sheet .pane{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);border-top:4px solid var(--y);border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px}
+.bar span:first-child{width:64px;color:var(--mut)}
+.bar i{display:block;height:14px;background:var(--y);border-radius:4px}
+#print{display:none}
+@media print{
+  html,body{background:#fff!important;color:#111}
+  #app,#sheet,#toast,#busy{display:none!important}
+  #print{display:block;font-family:Poppins,sans-serif;color:#111}
+  @page{size:A4;margin:14mm}
+}
+.p-head{background:#D7141C;color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:5px solid #F2E816;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-head img{height:56px}
+.p-head h1{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:28px;letter-spacing:2px;text-align:right}
+.p-head p{margin:2px 0 0;font-size:12px;text-align:right}
+.p-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.p-kpis div{border:2px solid #D7141C;border-radius:10px;padding:8px 10px}
+.p-kpis b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:#B30F16}
+.p-kpis span{font-size:11px}
+#print h2{font-family:Anton,sans-serif;font-weight:400;font-size:18px;letter-spacing:1px;color:#B30F16;margin:16px 0 6px}
+#print table{width:100%;border-collapse:collapse;font-size:10.5px}
+#print th{background:#3D0609;color:#fff;text-align:left;padding:5px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print td{border-bottom:1px solid #ccc;padding:4px 6px}
+#print td.n,#print th.n{text-align:right}
+.p-bars div{display:flex;align-items:center;gap:8px;font-size:11px;margin:3px 0}
+.p-bars i{display:inline-block;height:12px;background:#D7141C;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-foot{margin-top:16px;font-size:10px;color:#555;text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top hidden" id="top">
+    <img src="assets/c.png" alt="">
+    <div class="tt"><b id="ttl">NEW PASS</b><span id="sub"></span></div>
+    <span class="chip" id="roleChip">ADMIN</span>
+    <button class="icon-btn" id="logout" aria-label="Sign out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </header>
+
+  <main>
+    <!-- LOGIN -->
+    <section class="view" id="v-login" style="padding:0">
+      <div class="hero">
+        <img src="assets/logo.png" alt="Crescendo Music Academy">
+        <b>PASS DESK</b>
+        <span style="font-size:13px" id="heroSub"></span>
+      </div>
+      <div style="padding:18px 22px 24px;display:flex;flex-direction:column;gap:16px">
+        <div class="demo hidden" id="demoNote"><b>DEMO MODE</b> – data stays on this phone only. Try PINs: Admin <b>1111</b>, Gate <b>2222</b>, Canteen <b>3333</b>.</div>
+        <label class="f">This phone’s name <span class="hint">Shows in the records, for example “Gate 1” or “Food counter”.</span>
+          <input class="inp" id="device" maxlength="30" placeholder="Gate 1">
+        </label>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <span style="font-weight:600;font-size:14px">Enter your PIN</span>
+          <div class="pin" id="pinDots"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="keys" id="keys"></div>
+      </div>
+    </section>
+
+    <!-- NEW PASS -->
+    <section class="view hidden" id="v-new">
+      <label class="f">Guest name<input class="inp" id="nName" maxlength="80" autocomplete="off" placeholder="Full name"></label>
+      <label class="f">WhatsApp number <span class="hint">Optional. Lets you open the guest’s WhatsApp chat.</span><input class="inp" id="nPhone" type="tel" inputmode="tel" maxlength="20" placeholder="98XXX XXXXX"></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Pass type
+        <div class="row">
+          <button type="button" class="seg on" data-type="VIP"><b>★ VIP</b><span>Best seats + food coupons</span></button>
+          <button type="button" class="seg" data-type="NORMAL"><b>NORMAL</b><span>General entry</span></button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Guests
+          <div class="step" data-step="guests"><button type="button" data-d="-1" aria-label="Less guests">−</button><output id="nGuests">1</output><button type="button" data-d="1" aria-label="More guests">+</button></div>
+        </div>
+        <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Food coupons
+          <div class="step" data-step="food"><button type="button" data-d="-1" aria-label="Less food coupons">−</button><output id="nFood">4</output><button type="button" data-d="1" aria-label="More food coupons">+</button></div>
+        </div>
+      </div>
+      <span class="hint" style="margin-top:-8px">One scan lets all guests on the pass in together. The pass works one time only.</span>
+      <div class="row">
+        <label class="f">Amount received (₹)<input class="inp" id="nAmount" type="number" inputmode="decimal" min="0" placeholder="0"></label>
+        <label class="f">Paid by<select class="inp" id="nMode"></select></label>
+      </div>
+      <label class="f">Remark for gate and food staff <span class="hint">Only staff see this when they scan. It is not on the pass image.</span>
+        <textarea class="inp" id="nRemark" maxlength="300" rows="2" placeholder="For example: front row, seats A1–A4"></textarea>
+      </label>
+      <button class="btn" id="makeBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Make pass</button>
+    </section>
+
+    <!-- PASS READY -->
+    <section class="view hidden" id="v-ready">
+      <span style="color:var(--y);font-weight:600;text-align:center">✓ Pass made. Send it to the guest.</span>
+      <img id="passImg" alt="Guest pass with QR code">
+      <span class="hint" style="text-align:center">Tap <b>Share image</b>, then pick WhatsApp and the guest.</span>
+      <button class="btn" id="shareBtn">Share image</button>
+      <div class="row">
+        <button class="btn ghost" id="waBtn">WhatsApp chat</button>
+        <button class="btn ghost" id="saveBtn">Save image</button>
+      </div>
+      <button class="btn ghost" id="nextBtn">+ Next pass</button>
+    </section>
+
+    <!-- GUESTS -->
+    <section class="view hidden" id="v-guests">
+      <div class="stats" id="gStats"></div>
+      <div class="row" style="align-items:center">
+        <input class="inp" id="gSearch" type="search" placeholder="Search name, number or pass ID" aria-label="Search guests" style="flex:1 1 auto">
+        <button class="icon-btn" id="gRefresh" aria-label="Refresh" style="flex:0 0 auto;width:50px;height:50px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+      </div>
+      <div class="chips" id="gChips"></div>
+      <ul class="list" id="gList"></ul>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view hidden" id="v-report">
+      <div id="rBody" style="display:flex;flex-direction:column;gap:14px"></div>
+      <button class="btn" id="pdfBtn">Save PDF report</button>
+      <button class="btn ghost" id="csvBtn">Download Excel file (CSV)</button>
+    </section>
+
+    <!-- SCAN -->
+    <section class="view hidden" id="v-scan">
+      <div class="chips hidden" id="modeChips"><button data-mode="gate" class="on">Gate entry</button><button data-mode="food">Food counter</button></div>
+      <div class="stats" id="sStats" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <div class="cam" id="cam">
+        <video id="video" playsinline muted></video>
+        <div class="frame"><i></i><i></i><i></i><i></i><em></em></div>
+        <button class="btn hidden" id="camStart">Start camera</button>
+        <button class="icon-btn hidden" id="torch" aria-label="Torch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+        <span class="camtxt" id="camTxt">Point the camera at the pass QR</span>
+      </div>
+      <div class="row">
+        <input class="inp" id="manualId" placeholder="Or type pass ID" autocapitalize="characters" aria-label="Pass ID" style="flex:1 1 auto">
+        <button class="btn ghost" id="manualBtn" style="flex:0 0 auto">Check</button>
+      </div>
+      <span class="muted" style="text-align:center" id="scanFoot"></span>
+    </section>
+
+    <!-- RESULT -->
+    <section class="view hidden" id="v-result" style="padding:0;gap:0"></section>
+  </main>
+
+  <nav id="nav" class="hidden">
+    <button data-go="new" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New pass</button>
+    <button data-go="guests"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Guests</button>
+    <button data-go="report"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Report</button>
+    <button data-go="scan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan</button>
+  </nav>
+</div>
+
+<div id="sheet" class="hidden"><div class="pane" id="sheetPane" role="dialog" aria-modal="true" aria-label="Guest details"></div></div>
+<div id="toast" class="hidden" role="status"></div>
+<div id="busy" class="hidden"><div></div></div>
+<div id="print"></div>
+<canvas id="cv" width="1080" height="1500" class="hidden"></canvas>
+<canvas id="scanCv" class="hidden"></canvas>
+
+<script src="config.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/jsQR.js"></script>
+<script>
+(function(){
+"use strict";
+var C = window.PASS_CONFIG || {};
+var E = C.EVENT || {};
+var DEMO = !C.API_URL;
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var plural = function(n, w){ return n + ' ' + w + (n === 1 ? '' : (w === 'pass' ? 'es' : 's')); };
+var rupee = function(n){ return '₹' + Number(n || 0).toLocaleString('en-IN'); };
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+var S = store.get('pd_session', {}) || {};
+S.passes = []; S.payments = []; S.scanMode = S.role === 'canteen' ? 'food' : 'gate';
+var form = { type: 'VIP', guests: 1, food: (C.DEFAULT_FOOD || {}).VIP || 0 };
+var current = null, filter = 'all', pin = '';
+
+/* ---------- small UI helpers ---------- */
+var toastT;
+function toast(msg, err){ var t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; clearTimeout(toastT); toastT = setTimeout(function(){ t.className = 'hidden'; }, 3200); }
+function busy(on){ $('busy').classList.toggle('hidden', !on); }
+function fmtTime(iso){ if(!iso) return ''; var d = new Date(iso); if(isNaN(d)) return iso; return d.toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'}); }
+function fmtDT(iso){ if(!iso) return ''; var d = new Date(iso); if(isNaN(d)) return iso; return d.toLocaleString('en-IN', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); }
+function buzz(ok){ try { navigator.vibrate && navigator.vibrate(ok ? 80 : [200, 100, 200]); } catch(e){} }
+
+/* ---------- API (Google Sheet or demo) ---------- */
+function api(action, data){
+  var body = Object.assign({ action: action, pin: S.pin, device: S.device || '' }, data || {});
+  if (DEMO) return new Promise(function(res, rej){ setTimeout(function(){ try { res(demoApi(body)); } catch(e){ rej(e); } }, 150); });
+  return fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (!j.ok) throw new Error(j.error || 'Error'); return j; })
+    .catch(function(e){ if (e instanceof TypeError) throw new Error('No internet. Check the connection and try again.'); throw e; });
+}
+
+/* demo backend – same rules as Code.gs, kept in this phone's storage */
+function demoApi(b){
+  var db = store.get('pd_demo', { passes: [], payments: [] });
+  var role = { '1111': 'admin', '2222': 'gate', '3333': 'canteen' }[b.pin];
+  if (!role) throw new Error('Wrong PIN');
+  var now = new Date().toISOString();
+  function need(list){ if (list.indexOf(role) < 0) throw new Error('This PIN cannot do that'); }
+  function find(code){
+    var c = String(code || '').trim(), id, tok = null;
+    if (c.indexOf('CRS|') === 0) { var p = c.split('|'); id = (p[1] || '').toUpperCase(); tok = p[2] || ''; } else id = c.toUpperCase();
+    var f = db.passes.filter(function(x){ return x.id.toUpperCase() === id; })[0];
+    if (!f || (tok !== null && f.token !== tok)) return null;
+    return f;
+  }
+  function state(p, mode){
+    if (!p) return 'notfound'; if (p.status === 'cancelled') return 'cancelled';
+    if (mode === 'food') { if (p.food <= 0) return 'nofood'; if (p.foodUsed >= p.food) return 'foodused'; return 'food'; }
+    return p.inAt ? 'used' : 'valid';
+  }
+  function save(){ store.set('pd_demo', db); }
+  var out = { ok: true, role: role }, p;
+  switch (b.action) {
+    case 'login': out.eventDay = true; break;
+    case 'create':
+      need(['admin']);
+      if (!String(b.name || '').trim()) throw new Error('Type the guest name');
+      var type = b.type === 'VIP' ? 'VIP' : 'NORMAL', pre = 'CRS-' + (type === 'VIP' ? 'VIP' : 'NOR') + '-', max = 0;
+      db.passes.forEach(function(x){ if (x.id.indexOf(pre) === 0) max = Math.max(max, +x.id.slice(pre.length) || 0); });
+      p = { id: pre + ('000' + (max + 1)).slice(-4), token: Math.random().toString(36).slice(2, 14), name: String(b.name).trim().slice(0, 80), phone: String(b.phone || '').slice(0, 20), type: type,
+            guests: Math.max(1, Math.min(50, +b.guests || 1)), food: Math.max(0, Math.min(99, +b.food || 0)), foodUsed: 0, remark: String(b.remark || '').slice(0, 300),
+            paid: Math.max(0, +b.amount || 0), status: 'active', createdAt: now, inAt: '', inGate: '', inBy: '' };
+      db.passes.push(p);
+      if (p.paid > 0) db.payments.push({ time: now, id: p.id, amount: p.paid, mode: b.mode || 'Cash', note: b.note || '' });
+      save(); out.pass = p; break;
+    case 'list': need(['admin']); out.passes = db.passes; out.payments = db.payments; out.eventDay = true; break;
+    case 'stats':
+      var s = { guests: 0, inside: 0, vipInside: 0, food: 0, foodUsed: 0 };
+      db.passes.forEach(function(x){ if (x.status === 'cancelled') return; s.guests += x.guests; s.food += x.food; s.foodUsed += x.foodUsed; if (x.inAt) { s.inside += x.guests; if (x.type === 'VIP') s.vipInside += x.guests; } });
+      out.stats = s; break;
+    case 'lookup': need(['admin','gate','canteen']); p = find(b.code); out.pass = p; out.state = state(p, b.mode === 'food' ? 'food' : 'gate'); break;
+    case 'checkin':
+      need(['admin','gate']); p = find(b.code); out.state = state(p, 'gate'); out.pass = p;
+      if (out.state === 'valid') { p.inAt = now; p.inGate = b.device || 'Gate'; p.inBy = role; save(); out.state = 'admitted'; }
+      break;
+    case 'food':
+      need(['admin','canteen']); p = find(b.code); out.state = state(p, 'food'); out.pass = p;
+      if (out.state === 'food') { var n = Math.max(1, +b.count || 1); if (n > p.food - p.foodUsed) throw new Error('Only ' + (p.food - p.foodUsed) + ' food left on this pass'); p.foodUsed += n; save(); out.state = 'served'; out.served = n; }
+      break;
+    case 'pay':
+      need(['admin']); p = find(b.id); if (!p) throw new Error('Pass not found');
+      var amt = +b.amount || 0; if (!amt) throw new Error('Type the amount');
+      db.payments.push({ time: now, id: p.id, amount: amt, mode: b.mode || 'Cash', note: b.note || '' }); p.paid = (+p.paid || 0) + amt; save(); out.pass = p; break;
+    case 'remark': need(['admin']); p = find(b.id); if (!p) throw new Error('Pass not found'); p.remark = String(b.remark || '').slice(0, 300); save(); out.pass = p; break;
+    case 'cancel': need(['admin']); p = find(b.id); if (!p) throw new Error('Pass not found'); p.status = 'cancelled'; save(); out.pass = p; break;
+    default: throw new Error('Unknown action');
+  }
+  return JSON.parse(JSON.stringify(out));
+}
+
+/* ---------- navigation ---------- */
+var TITLES = { 'new': 'NEW PASS', ready: 'PASS READY', guests: 'GUEST LIST', report: 'EVENT REPORT', scan: 'SCAN PASS', result: 'SCAN RESULT' };
+function show(v){
+  ['login','new','ready','guests','report','scan','result'].forEach(function(x){ $('v-' + x).classList.toggle('hidden', x !== v); });
+  var inApp = v !== 'login';
+  $('top').classList.toggle('hidden', !inApp);
+  $('nav').classList.toggle('hidden', !inApp || S.role !== 'admin');
+  if (v === 'scan' && S.scanMode === 'food') $('ttl').textContent = 'FOOD COUNTER'; else $('ttl').textContent = TITLES[v] || '';
+  $('sub').textContent = (E.host ? 'Crescendo ' : '') + (E.title || '') + ' · ' + (S.device || '');
+  $('roleChip').textContent = (S.role || '').toUpperCase();
+  var navKey = v === 'ready' ? 'new' : (v === 'result' ? 'scan' : v);
+  Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function(b){ b.classList.toggle('on', b.dataset.go === navKey); });
+  if (v !== 'scan') stopCam();
+  if (v === 'scan') enterScan();
+  if (v === 'guests') loadList();
+  if (v === 'report') loadReport();
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function(b){ b.onclick = function(){ show(b.dataset.go); }; });
+
+/* ---------- login ---------- */
+$('heroSub').textContent = (E.title || '') + ' · ' + (E.dateText || '');
+$('demoNote').classList.toggle('hidden', !DEMO);
+$('device').value = S.device || '';
+(function(){
+  var k = $('keys'), html = '';
+  '123456789'.split('').forEach(function(n){ html += '<button type="button" data-k="' + n + '">' + n + '</button>'; });
+  html += '<span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete">⌫</button>';
+  k.innerHTML = html;
+  k.onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k === 'del') pin = pin.slice(0, -1); else if (pin.length < 4) pin += b.dataset.k;
+    drawPin();
+    if (pin.length === 4) doLogin();
+  };
+})();
+function drawPin(){ Array.prototype.forEach.call(document.querySelectorAll('#pinDots i'), function(d, i){ d.classList.toggle('f', i < pin.length); }); }
+function doLogin(){
+  S.device = $('device').value.trim() || 'Phone';
+  S.pin = pin; busy(true);
+  api('login').then(function(r){
+    S.role = r.role; S.scanMode = r.role === 'canteen' ? 'food' : 'gate';
+    store.set('pd_session', { pin: S.pin, role: S.role, device: S.device });
+    pin = ''; drawPin();
+    show(S.role === 'admin' ? 'new' : 'scan');
+  }).catch(function(e){ pin = ''; drawPin(); S.pin = ''; toast(e.message, true); buzz(false); })
+    .then(function(){ busy(false); });
+}
+$('logout').onclick = function(){ stopCam(); S.pin = ''; S.role = ''; store.set('pd_session', { device: S.device }); show('login'); };
+
+/* ---------- new pass ---------- */
+(C.PAY_MODES || ['Cash','UPI']).forEach(function(m){ var o = document.createElement('option'); o.textContent = m; $('nMode').appendChild(o); });
+Array.prototype.forEach.call(document.querySelectorAll('.seg[data-type]'), function(b){
+  b.onclick = function(){
+    form.type = b.dataset.type;
+    document.querySelectorAll('.seg[data-type]').forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    form.food = (C.DEFAULT_FOOD || {})[form.type] || 0; drawForm();
+  };
+});
+Array.prototype.forEach.call(document.querySelectorAll('.step'), function(st){
+  st.onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var key = st.dataset.step, d = +b.dataset.d;
+    form[key] = Math.max(key === 'guests' ? 1 : 0, Math.min(key === 'guests' ? 50 : 99, form[key] + d)); drawForm();
+  };
+});
+function drawForm(){ $('nGuests').textContent = form.guests; $('nFood').textContent = form.food; }
+function resetForm(){
+  $('nName').value = ''; $('nPhone').value = ''; $('nAmount').value = ''; $('nRemark').value = ''; $('nMode').selectedIndex = 0;
+  form.guests = 1; form.food = (C.DEFAULT_FOOD || {})[form.type] || 0; drawForm();
+}
+drawForm();
+$('makeBtn').onclick = function(){
+  var name = $('nName').value.trim();
+  if (!name) { toast('Type the guest name', true); $('nName').focus(); return; }
+  busy(true);
+  api('create', { name: name, phone: $('nPhone').value.trim(), type: form.type, guests: form.guests, food: form.food,
+    amount: $('nAmount').value, mode: $('nMode').value, remark: $('nRemark').value.trim() })
+  .then(function(r){ current = r.pass; resetForm(); return drawPass(current); })
+  .then(function(){ show('ready'); })
+  .catch(function(e){ toast(e.message, true); })
+  .then(function(){ busy(false); });
+};
+
+/* ---------- pass image ---------- */
+var imgs = {};
+function loadImg(src){ return new Promise(function(res){ if (imgs[src]) return res(imgs[src]); var i = new Image(); i.onload = function(){ imgs[src] = i; res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
+function fontsReady(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all(['400 220px Anton', '700 60px Poppins', '600 30px Poppins', '500 30px Poppins', '400 30px Poppins'].map(function(f){ return document.fonts.load(f).catch(function(){}); }));
+}
+function fitText(ctx, text, max, size, font){ var s = size; ctx.font = font.replace('{s}', s); while (ctx.measureText(text).width > max && s > 20) { s -= 4; ctx.font = font.replace('{s}', s); } return s; }
+function wrap(ctx, text, x, y, max, lh, lines){
+  var words = String(text).split(' '), line = '', n = 0;
+  for (var i = 0; i < words.length; i++) {
+    var t = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(t).width > max && line) { ctx.fillText(line, x, y); y += lh; line = words[i]; if (++n >= lines - 1) { line = words.slice(i).join(' '); break; } }
+    else line = t;
+  }
+  ctx.fillText(line, x, y); return y + lh;
+}
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function drawPass(p){
+  return Promise.all([fontsReady(), loadImg('assets/logo.png')]).then(function(r){
+    var logo = r[1], cv = $('cv'), ctx = cv.getContext('2d'), W = 1080, H = 1500, i;
+    var RED = '#D7141C', Y = '#F2E816', DARK = '#1E0305', MAR = '#3D0609';
+    ctx.fillStyle = RED; ctx.fillRect(0, 0, W, H);
+    // rays
+    var cx = 960, cy = 250; ctx.fillStyle = '#C2101A';
+    for (i = 0; i < 36; i += 2) { var a0 = Math.PI * 2 * i / 36, a1 = Math.PI * 2 * (i + 1) / 36; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 2000 * Math.cos(a0), cy + 2000 * Math.sin(a0)); ctx.lineTo(cx + 2000 * Math.cos(a1), cy + 2000 * Math.sin(a1)); ctx.fill(); }
+    // vinyl record
+    ctx.fillStyle = Y; ctx.beginPath(); ctx.arc(cx, cy, 292, 0, 7); ctx.fill();
+    ctx.fillStyle = DARK; ctx.beginPath(); ctx.arc(cx, cy, 280, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#3A0A0D'; ctx.lineWidth = 2;
+    for (var g = 260; g > 110; g -= 15) { ctx.beginPath(); ctx.arc(cx, cy, g, 0, 7); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, 210, Math.PI * 1.05, Math.PI * 1.35); ctx.stroke();
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(cx, cy, 92, 0, 7); ctx.fill();
+    // confetti
+    var conf = [[120,360,Y],[60,520,'#fff'],[560,330,Y],[640,600,'#FF8A1D'],[90,700,Y],[1010,640,'#fff'],[980,760,Y],[520,780,'#fff']];
+    conf.forEach(function(c, k){ ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(k); ctx.fillStyle = c[2]; ctx.fillRect(-6, -14, 12, 28); ctx.restore(); });
+    // logo
+    if (logo) { var lw = 560, lh = lw * logo.height / logo.width; ctx.drawImage(logo, 70, 70, lw, lh); }
+    // pass type
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#fff'; ctx.font = '400 54px Anton, sans-serif'; ctx.fillText('ENTRY PASS', 74, 330);
+    var label = p.type === 'VIP' ? 'VIP' : 'NORMAL';
+    fitText(ctx, label, 900, 230, '400 {s}px Anton, sans-serif');
+    ctx.fillStyle = '#7A060B'; ctx.fillText(label, 82, 568); ctx.fillStyle = Y; ctx.fillText(label, 70, 556);
+    // guest
+    ctx.fillStyle = '#fff'; ctx.font = '600 32px Poppins, sans-serif'; ctx.fillText('GUEST', 74, 640);
+    fitText(ctx, p.name, 930, 72, '700 {s}px Poppins, sans-serif'); ctx.fillText(p.name, 72, 720);
+    // admits / food chips
+    function pill(x, text){ ctx.font = '400 46px Anton, sans-serif'; var w = ctx.measureText(text).width + 56; ctx.fillStyle = Y; rr(ctx, x, 760, w, 84, 42); ctx.fill(); ctx.fillStyle = MAR; ctx.fillText(text, x + 28, 820); return x + w + 18; }
+    var nx = pill(70, 'ADMITS ' + p.guests);
+    if (+p.food > 0) pill(nx, p.food + ' FOOD COUPONS');
+    // white panel
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 900, W, 490);
+    ctx.strokeStyle = RED; ctx.lineWidth = 6; ctx.setLineDash([22, 16]); ctx.beginPath(); ctx.moveTo(0, 903); ctx.lineTo(W, 903); ctx.stroke(); ctx.setLineDash([]);
+    // QR
+    var q = qrcode(0, 'M'); q.addData('CRS|' + p.id + '|' + p.token); q.make();
+    var n = q.getModuleCount(), size = 420, cell = Math.floor(size / n), qs = cell * n, qx = 70 + (size - qs) / 2, qy = 935 + (size - qs) / 2;
+    ctx.fillStyle = DARK;
+    for (var rI = 0; rI < n; rI++) for (var cI = 0; cI < n; cI++) if (q.isDark(rI, cI)) ctx.fillRect(qx + cI * cell, qy + rI * cell, cell, cell);
+    // details
+    var tx = 540, tw = 480;
+    ctx.fillStyle = DARK; ctx.font = '700 40px Poppins, sans-serif'; ctx.fillText(E.dateText || '', tx, 1000);
+    ctx.font = '500 34px Poppins, sans-serif'; ctx.fillText(E.timeText || '', tx, 1050);
+    ctx.font = '400 30px Poppins, sans-serif'; var y2 = wrap(ctx, E.venue || '', tx, 1110, tw, 40, 2); wrap(ctx, E.address || '', tx, y2, tw, 40, 2);
+    ctx.fillStyle = RED; ctx.font = '400 54px Anton, sans-serif'; ctx.fillText(p.id, tx, 1340);
+    // footer
+    ctx.fillStyle = Y; ctx.fillRect(0, 1390, W, 110);
+    ctx.fillStyle = MAR; fitText(ctx, E.validText || 'ONE-TIME ENTRY', 980, 44, '400 {s}px Anton, sans-serif'); ctx.textAlign = 'center'; ctx.fillText(E.validText || 'ONE-TIME ENTRY', W / 2, 1462); ctx.textAlign = 'left';
+    $('passImg').src = cv.toDataURL('image/png');
+  });
+}
+function passBlob(){ return new Promise(function(res){ $('cv').toBlob(function(b){ res(b); }, 'image/png'); }); }
+function fileName(){ return 'Crescendo-pass-' + (current ? current.id : '') + '.png'; }
+function shareText(p){ return 'Hi ' + p.name + ', here is your pass for ' + (E.host || '') + ' ' + (E.title || '') + '. ' + (E.dateText || '') + ', ' + (E.timeText || '') + ' at ' + (E.venue || '') + '. Show the QR code at the gate. Pass ID: ' + p.id + '. The pass works one time only.'; }
+function download(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+$('shareBtn').onclick = function(){
+  if (!current) return;
+  passBlob().then(function(blob){
+    var file = new File([blob], fileName(), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], text: shareText(current) }).catch(function(e){ if (e.name !== 'AbortError') toast('Could not share. Use Save image.', true); });
+    }
+    download(blob, fileName()); toast('Image saved. Now send it in WhatsApp.');
+  });
+};
+$('saveBtn').onclick = function(){ passBlob().then(function(b){ download(b, fileName()); toast('Image saved'); }); };
+$('waBtn').onclick = function(){
+  if (!current) return;
+  var d = String(current.phone || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d;
+  window.open('https://wa.me/' + d + '?text=' + encodeURIComponent(shareText(current)), '_blank');
+};
+$('nextBtn').onclick = function(){ show('new'); $('nName').focus(); };
+
+/* ---------- guest list ---------- */
+function loadList(){
+  busy(true);
+  return api('list').then(function(r){ S.passes = r.passes || []; S.payments = r.payments || []; drawList(); })
+    .catch(function(e){ toast(e.message, true); }).then(function(){ busy(false); });
+}
+$('gRefresh').onclick = loadList;
+$('gSearch').oninput = drawList;
+var FILTERS = [['all','All'],['VIP','VIP'],['NORMAL','Normal'],['in','Inside'],['out','Not arrived'],['cancelled','Cancelled']];
+$('gChips').innerHTML = FILTERS.map(function(f){ return '<button data-f="' + f[0] + '"' + (f[0] === 'all' ? ' class="on"' : '') + '>' + f[1] + '</button>'; }).join('');
+$('gChips').onclick = function(e){ var b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('#gChips button').forEach(function(x){ x.classList.toggle('on', x === b); }); drawList(); };
+function totals(){
+  var t = { passes: 0, guests: 0, inGuests: 0, paid: 0 };
+  S.passes.forEach(function(p){ if (p.status === 'cancelled') return; t.passes++; t.guests += +p.guests; if (p.inAt) t.inGuests += +p.guests; t.paid += +p.paid || 0; });
+  return t;
+}
+function drawList(){
+  var t = totals();
+  $('gStats').innerHTML = '<div class="stat"><b>' + t.passes + '</b><span>Passes</span></div><div class="stat"><b>' + t.guests + '</b><span>Guests</span></div><div class="stat"><b style="color:var(--ok)">' + t.inGuests + '</b><span>Inside</span></div>';
+  var q = $('gSearch').value.trim().toLowerCase();
+  var rows = S.passes.slice().reverse().filter(function(p){
+    if (filter === 'VIP' && p.type !== 'VIP') return false;
+    if (filter === 'NORMAL' && p.type !== 'NORMAL') return false;
+    if (filter === 'in' && !p.inAt) return false;
+    if (filter === 'out' && (p.inAt || p.status === 'cancelled')) return false;
+    if (filter === 'cancelled' && p.status !== 'cancelled') return false;
+    if (filter !== 'cancelled' && filter !== 'all' && p.status === 'cancelled') return false;
+    return !q || (p.name + ' ' + p.phone + ' ' + p.id).toLowerCase().indexOf(q) >= 0;
+  });
+  $('gList').innerHTML = rows.length ? rows.map(function(p){
+    var st = p.status === 'cancelled' ? '<span class="badge x">CANCELLED</span>' :
+      (p.inAt ? '<span class="dot in"></span>Inside · ' + fmtTime(p.inAt) + ' · ' + esc(p.inGate) : '<span class="dot"></span>Not arrived');
+    return '<li data-id="' + esc(p.id) + '"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="display:flex;align-items:center;gap:8px"><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</span><span class="badge' + (p.type === 'VIP' ? ' vip' : '') + '">' + p.type + '</span></div><span class="muted" style="display:flex;align-items:center;gap:6px">' + st + '</span></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:600">' + plural(+p.guests, 'guest') + '</div><div class="muted">' + (p.paid ? rupee(p.paid) : '') + '</div></div></li>';
+  }).join('') : '<li style="cursor:default;justify-content:center" class="muted">No passes yet</li>';
+}
+$('gList').onclick = function(e){ var li = e.target.closest('li[data-id]'); if (li) openDetail(li.dataset.id); };
+
+/* ---------- guest detail sheet ---------- */
+var cancelArmed = false;
+function openDetail(id){
+  var p = S.passes.filter(function(x){ return x.id === id; })[0]; if (!p) return;
+  cancelArmed = false;
+  var pays = S.payments.filter(function(x){ return x.id === id; });
+  var modes = (C.PAY_MODES || ['Cash']).map(function(m){ return '<option>' + esc(m) + '</option>'; }).join('');
+  $('sheetPane').innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-size:20px;font-weight:700">' + esc(p.name) + '</div><div class="muted">' + esc(p.id) + (p.phone ? ' · ' + esc(p.phone) : '') + '</div></div><button class="icon-btn" id="dClose" aria-label="Close">✕</button></div>' +
+    '<div class="card grid2"><div><div class="k">Pass</div><div class="v">' + p.type + ' · ' + p.guests + ' guests</div></div><div><div class="k">Status</div><div class="v">' + (p.status === 'cancelled' ? 'Cancelled' : (p.inAt ? 'Inside · ' + fmtTime(p.inAt) : 'Not arrived')) + '</div></div>' +
+    '<div><div class="k">Food used</div><div class="v">' + p.foodUsed + ' of ' + p.food + '</div></div><div><div class="k">Paid</div><div class="v">' + rupee(p.paid) + '</div></div></div>' +
+    '<label class="f">Remark for staff<textarea class="inp" id="dRemark" maxlength="300" rows="2">' + esc(p.remark) + '</textarea></label><button class="btn ghost" id="dRemarkSave">Save remark</button>' +
+    '<div class="card" style="display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">Payments</b>' + (pays.length ? pays.map(function(x){ return '<div style="display:flex;justify-content:space-between;font-size:13px"><span>' + fmtDT(x.time) + ' · ' + esc(x.mode) + (x.note ? ' · ' + esc(x.note) : '') + '</span><b>' + rupee(x.amount) + '</b></div>'; }).join('') : '<span class="muted">No payment noted yet</span>') +
+    '<div class="row"><input class="inp" id="dAmt" type="number" inputmode="decimal" placeholder="Amount ₹" aria-label="Amount"><select class="inp" id="dMode" aria-label="Paid by">' + modes + '</select></div><input class="inp" id="dNote" maxlength="120" placeholder="Note (optional)" aria-label="Payment note"><button class="btn ghost" id="dPay">+ Add payment</button></div>' +
+    '<button class="btn" id="dShare">Show pass to share again</button>' +
+    (p.status !== 'cancelled' ? '<button class="btn redb" id="dCancel">Cancel this pass</button>' : '');
+  $('sheet').classList.remove('hidden');
+  $('dClose').onclick = closeSheet;
+  $('dRemarkSave').onclick = function(){ act('remark', { id: id, remark: $('dRemark').value.trim() }, 'Remark saved'); };
+  $('dPay').onclick = function(){ if (!+$('dAmt').value) { toast('Type the amount', true); return; } act('pay', { id: id, amount: $('dAmt').value, mode: $('dMode').value, note: $('dNote').value.trim() }, 'Payment noted'); };
+  $('dShare').onclick = function(){ current = p; busy(true); drawPass(p).then(function(){ closeSheet(); show('ready'); }).then(function(){ busy(false); }); };
+  if ($('dCancel')) $('dCancel').onclick = function(){
+    if (!cancelArmed) { cancelArmed = true; this.textContent = 'Tap again to cancel the pass'; return; }
+    act('cancel', { id: id }, 'Pass cancelled');
+  };
+}
+function act(action, data, msg){
+  busy(true);
+  api(action, data).then(function(){ toast(msg); return api('list'); })
+    .then(function(r){ S.passes = r.passes; S.payments = r.payments; drawList(); openDetail(data.id); })
+    .catch(function(e){ toast(e.message, true); }).then(function(){ busy(false); });
+}
+function closeSheet(){ $('sheet').classList.add('hidden'); }
+$('sheet').onclick = function(e){ if (e.target === $('sheet')) closeSheet(); };
+
+/* ---------- report ---------- */
+function calc(){
+  var r = { passes: 0, cancelled: 0, guests: 0, came: 0, vipP: 0, vipG: 0, norP: 0, norG: 0, food: 0, foodUsed: 0, money: 0, modes: {}, slots: {} };
+  S.passes.forEach(function(p){
+    if (p.status === 'cancelled') { r.cancelled++; return; }
+    r.passes++; r.guests += +p.guests; r.food += +p.food; r.foodUsed += +p.foodUsed;
+    if (p.type === 'VIP') { r.vipP++; r.vipG += +p.guests; } else { r.norP++; r.norG += +p.guests; }
+    if (p.inAt) { r.came += +p.guests; var d = new Date(p.inAt); if (!isNaN(d)) { d.setMinutes(d.getMinutes() < 30 ? 0 : 30, 0, 0); var k = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); r.slots[k] = (r.slots[k] || 0) + (+p.guests); } }
+  });
+  S.payments.forEach(function(x){ r.money += +x.amount; r.modes[x.mode] = (r.modes[x.mode] || 0) + (+x.amount); });
+  return r;
+}
+function loadReport(){
+  busy(true);
+  api('list').then(function(res){ S.passes = res.passes || []; S.payments = res.payments || []; drawReport(); })
+    .catch(function(e){ toast(e.message, true); }).then(function(){ busy(false); });
+}
+function drawReport(){
+  var r = calc(), pct = r.guests ? Math.round(r.came * 100 / r.guests) : 0;
+  var modes = Object.keys(r.modes).map(function(m){ return '<div style="display:flex;justify-content:space-between"><span>' + esc(m) + '</span><b>' + rupee(r.modes[m]) + '</b></div>'; }).join('') || '<span class="muted">No payments noted</span>';
+  var slotKeys = Object.keys(r.slots), maxS = Math.max.apply(null, slotKeys.map(function(k){ return r.slots[k]; }).concat([1]));
+  var bars = slotKeys.map(function(k){ return '<div class="bar"><span>' + k + '</span><i style="width:' + Math.max(4, r.slots[k] / maxS * 70) + '%"></i><b>' + r.slots[k] + '</b></div>'; }).join('') || '<span class="muted">No entries yet</span>';
+  $('rBody').innerHTML =
+    '<div class="stats"><div class="stat"><b>' + r.passes + '</b><span>Passes</span></div><div class="stat"><b>' + r.guests + '</b><span>Guests booked</span></div><div class="stat"><b style="color:var(--ok)">' + r.came + '</b><span>Came (' + pct + '%)</span></div></div>' +
+    '<div class="card"><div class="k">Money received</div><div class="big">' + rupee(r.money) + '</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:14px">' + modes + '</div></div>' +
+    '<div class="card grid2"><div><div class="k">VIP</div><div class="v">' + plural(r.vipP, 'pass') + ' · ' + plural(r.vipG, 'guest') + '</div></div><div><div class="k">Normal</div><div class="v">' + plural(r.norP, 'pass') + ' · ' + plural(r.norG, 'guest') + '</div></div><div><div class="k">Food coupons</div><div class="v">' + r.foodUsed + ' used of ' + r.food + '</div></div><div><div class="k">Cancelled</div><div class="v">' + plural(r.cancelled, 'pass') + '</div></div></div>' +
+    '<div class="card"><div class="k" style="margin-bottom:8px">Arrivals (guests per half hour)</div><div class="bars">' + bars + '</div></div>';
+}
+$('csvBtn').onclick = function(){
+  var q = function(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var lines = [['Pass ID','Name','Phone','Type','Guests','Food coupons','Food used','Paid (Rs)','Status','Came at','Gate','Remark','Made at'].join(',')];
+  S.passes.forEach(function(p){ lines.push([p.id, p.name, p.phone, p.type, p.guests, p.food, p.foodUsed, p.paid, p.status === 'cancelled' ? 'Cancelled' : (p.inAt ? 'Came' : 'Not came'), fmtDT(p.inAt), p.inGate, p.remark, fmtDT(p.createdAt)].map(q).join(',')); });
+  lines.push(''); lines.push('PAYMENTS'); lines.push('Time,Pass ID,Amount (Rs),Paid by,Note');
+  S.payments.forEach(function(x){ lines.push([fmtDT(x.time), x.id, x.amount, x.mode, x.note].map(q).join(',')); });
+  download(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' }), 'Crescendo-guest-list.csv');
+};
+$('pdfBtn').onclick = function(){
+  var r = calc(), pct = r.guests ? Math.round(r.came * 100 / r.guests) : 0;
+  var slotKeys = Object.keys(r.slots), maxS = Math.max.apply(null, slotKeys.map(function(k){ return r.slots[k]; }).concat([1]));
+  $('print').innerHTML =
+    '<div class="p-head"><img src="assets/logo.png" alt="Crescendo Music Academy"><div><h1>EVENT REPORT</h1><p>' + esc(E.title) + ' · ' + esc(E.dateText) + '</p><p>' + esc(E.venue) + '</p></div></div>' +
+    '<div class="p-kpis"><div><b>' + r.passes + '</b><span>Passes</span></div><div><b>' + r.guests + '</b><span>Guests booked</span></div><div><b>' + r.came + '</b><span>Guests came (' + pct + '%)</span></div><div><b>' + rupee(r.money) + '</b><span>Money received</span></div>' +
+    '<div><b>' + r.vipG + '</b><span>VIP guests (' + plural(r.vipP, 'pass') + ')</span></div><div><b>' + r.norG + '</b><span>Normal guests (' + plural(r.norP, 'pass') + ')</span></div><div><b>' + r.foodUsed + '/' + r.food + '</b><span>Food coupons used</span></div><div><b>' + r.cancelled + '</b><span>Cancelled passes</span></div></div>' +
+    '<h2>MONEY BY PAYMENT WAY</h2><table><tr><th>Paid by</th><th class="n">Amount</th></tr>' + (Object.keys(r.modes).map(function(m){ return '<tr><td>' + esc(m) + '</td><td class="n">' + rupee(r.modes[m]) + '</td></tr>'; }).join('') || '<tr><td colspan="2">No payments noted</td></tr>') + '<tr><td><b>Total</b></td><td class="n"><b>' + rupee(r.money) + '</b></td></tr></table>' +
+    '<h2>ARRIVALS</h2><div class="p-bars">' + (slotKeys.map(function(k){ return '<div><span style="width:70px">' + k + '</span><i style="width:' + Math.max(2, r.slots[k] / maxS * 400) + 'px"></i>' + r.slots[k] + ' guests</div>'; }).join('') || 'No entries') + '</div>' +
+    '<h2>GUEST LIST</h2><table><tr><th>Pass ID</th><th>Name</th><th>Type</th><th class="n">Guests</th><th class="n">Food</th><th class="n">Paid</th><th>Came</th><th>Remark</th></tr>' +
+    S.passes.map(function(p){ return '<tr><td>' + esc(p.id) + '</td><td>' + esc(p.name) + '</td><td>' + p.type + '</td><td class="n">' + p.guests + '</td><td class="n">' + p.foodUsed + '/' + p.food + '</td><td class="n">' + (p.paid ? rupee(p.paid) : '') + '</td><td>' + (p.status === 'cancelled' ? 'Cancelled' : (p.inAt ? fmtTime(p.inAt) + ' · ' + esc(p.inGate) : '–')) + '</td><td>' + esc(p.remark) + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="p-foot">Made with Crescendo Pass Desk · ' + new Date().toLocaleString('en-IN') + '</div>';
+  setTimeout(function(){ window.print(); }, 300);
+};
+
+/* ---------- scanning ---------- */
+var stream = null, scanTimer = null, detector = null, lastCode = '', handling = false;
+Array.prototype.forEach.call(document.querySelectorAll('#modeChips button'), function(b){
+  b.onclick = function(){ S.scanMode = b.dataset.mode; document.querySelectorAll('#modeChips button').forEach(function(x){ x.classList.toggle('on', x === b); }); show('scan'); };
+});
+function enterScan(){
+  $('modeChips').classList.toggle('hidden', S.role !== 'admin');
+  $('scanFoot').textContent = (S.scanMode === 'food' ? 'Food counter' : 'Gate entry') + ' · ' + (S.device || '') + ' · synced with all phones';
+  handling = false; lastCode = '';
+  loadStats(); startCam();
+}
+function loadStats(){
+  api('stats').then(function(r){
+    var s = r.stats;
+    $('sStats').innerHTML = S.scanMode === 'food'
+      ? '<div class="stat"><b style="color:var(--ok)">' + s.foodUsed + '</b><span>Food given</span></div><div class="stat"><b>' + (s.food - s.foodUsed) + '</b><span>Food coupons left</span></div>'
+      : '<div class="stat"><b style="color:var(--ok)">' + s.inside + ' <span style="font-size:16px;color:var(--mut)">/ ' + s.guests + '</span></b><span>Guests inside</span></div><div class="stat"><b>' + s.vipInside + '</b><span>VIP inside</span></div>';
+  }).catch(function(){});
+}
+function startCam(){
+  if (stream) return;
+  $('camStart').classList.add('hidden');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('camTxt').textContent = 'Camera not available. Type the pass ID.'; return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
+    .then(function(s){
+      stream = s; var v = $('video'); v.srcObject = s; v.setAttribute('playsinline', ''); v.muted = true;
+      return v.play().then(function(){
+        var track = s.getVideoTracks()[0], caps = track.getCapabilities ? track.getCapabilities() : {};
+        $('torch').classList.toggle('hidden', !caps.torch);
+        if ('BarcodeDetector' in window) { try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch(e){ detector = null; } }
+        $('camTxt').textContent = 'Point the camera at the pass QR';
+        scanLoop();
+      });
+    })
+    .catch(function(){ $('camStart').classList.remove('hidden'); $('camTxt').textContent = 'Allow the camera, then tap Start camera.'; });
+}
+$('camStart').onclick = startCam;
+var torchOn = false;
+$('torch').onclick = function(){ if (!stream) return; torchOn = !torchOn; stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: torchOn }] }).catch(function(){}); };
+function stopCam(){ clearTimeout(scanTimer); scanTimer = null; if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } torchOn = false; }
+function scanLoop(){
+  if (!stream) return;
+  var v = $('video');
+  var next = function(){ scanTimer = setTimeout(scanLoop, 220); };
+  if (v.readyState < 2 || handling) return next();
+  if (detector) {
+    detector.detect(v).then(function(c){ if (c && c[0]) found(c[0].rawValue); else next(); }).catch(function(){ detector = null; next(); });
+    return;
+  }
+  var cv = $('scanCv'), w = 640, h = Math.round(640 * v.videoHeight / v.videoWidth) || 480;
+  cv.width = w; cv.height = h; var ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(v, 0, 0, w, h);
+  var d = ctx.getImageData(0, 0, w, h), code = window.jsQR ? jsQR(d.data, w, h, { inversionAttempts: 'dontInvert' }) : null;
+  if (code && code.data) found(code.data); else next();
+}
+function found(code){ if (handling) return; handling = true; stopCam(); check(code); }
+$('manualBtn').onclick = function(){ var id = $('manualId').value.trim(); if (!id) { toast('Type the pass ID', true); return; } $('manualId').value = ''; handling = true; stopCam(); check(id); };
+$('manualId').onkeydown = function(e){ if (e.key === 'Enter') $('manualBtn').click(); };
+
+function check(code){
+  lastCode = code; busy(true);
+  api('lookup', { code: code, mode: S.scanMode }).then(function(r){ result(r.state, r.pass); })
+    .catch(function(e){ toast(e.message, true); handling = false; show('scan'); })
+    .then(function(){ busy(false); });
+}
+
+var ICON_OK = '<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+var ICON_X = '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#D7141C" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var ICON_FOOD = '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#3D0609" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 3 3v7M10 3v8M7 3v6M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></svg>';
+function banner(bg, icon, title, sub, color){ return '<div class="banner" style="background:' + bg + ';color:' + (color || '#fff') + '"><div class="circ">' + icon + '</div><h2>' + title + '</h2><p>' + sub + '</p></div>'; }
+function passCard(p){
+  if (!p) return '';
+  return '<div class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="min-width:0"><div class="k">Guest</div><div style="font-size:20px;font-weight:700">' + esc(p.name) + '</div></div><span class="badge' + (p.type === 'VIP' ? ' vip' : '') + '" style="font-size:14px;padding:5px 10px">' + (p.type === 'VIP' ? '★ VIP' : 'NORMAL') + '</span></div>' +
+    '<div class="grid2"><div><div class="k">Admits</div><div class="big">' + p.guests + ' guest' + (p.guests > 1 ? 's' : '') + '</div></div><div><div class="k">Pass ID</div><div class="v">' + esc(p.id) + '</div></div></div></div>';
+}
+function remarkBox(p){ return p && p.remark ? '<div class="remark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/></svg><div><b>ADMIN REMARK</b><div style="font-weight:600;line-height:1.4">' + esc(p.remark) + '</div></div></div>' : ''; }
+function wrapRes(top, mid, buttons){ return top + '<div style="padding:18px;display:flex;flex-direction:column;gap:14px;flex:1">' + mid + '</div><div style="padding:0 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px">' + buttons + '</div>'; }
+var NEXT = '<button class="btn" data-next>Scan next pass</button>';
+function result(state, p){
+  var v = $('v-result'), html = '', good = false;
+  switch (state) {
+    case 'valid':
+      good = true;
+      html = wrapRes(banner('#15803D', ICON_OK, 'VALID PASS', 'Let the guests in'), passCard(p) + remarkBox(p) + '<span class="muted" style="text-align:center">After you confirm, this pass will not work again at any gate.</span>',
+        '<button class="btn green" id="confirmIn">✓ Confirm entry · ' + p.guests + ' guest' + (p.guests > 1 ? 's' : '') + '</button><button class="btn ghost" data-next>Cancel</button>');
+      break;
+    case 'admitted':
+      good = true;
+      html = wrapRes(banner('#15803D', ICON_OK, 'ADMITTED', p.guests + ' guest' + (p.guests > 1 ? 's' : '') + ' can go in'), passCard(p) + remarkBox(p), NEXT);
+      break;
+    case 'used':
+      html = wrapRes(banner('#D7141C', ICON_X, 'ALREADY USED', 'Do not let this pass in'), '<div class="card"><div class="k">First scanned</div><div style="font-size:18px;font-weight:700">' + fmtTime(p.inAt) + ' · ' + esc(p.inGate) + '</div></div>' + passCard(p), NEXT);
+      break;
+    case 'wrongday':
+      html = wrapRes(banner('#D7141C', ICON_X, 'WRONG DAY', 'This pass works only on ' + esc(E.dateText)), passCard(p), NEXT);
+      break;
+    case 'cancelled':
+      html = wrapRes(banner('#D7141C', ICON_X, 'CANCELLED', 'The admin cancelled this pass'), passCard(p), NEXT);
+      break;
+    case 'food':
+      good = true;
+      var left = p.food - p.foodUsed;
+      foodCount = 1;
+      html = wrapRes(banner('#F2E816', ICON_FOOD, 'FOOD COUPONS', left + ' of ' + p.food + ' left', '#3D0609'),
+        passCard(p) + remarkBox(p) + '<div class="card"><div class="k" style="margin-bottom:8px">How many to give now?</div><div class="step" id="foodStep"><button type="button" data-d="-1" aria-label="Less">−</button><output id="foodN">1</output><button type="button" data-d="1" aria-label="More">+</button></div></div>',
+        '<button class="btn green" id="giveFood">Give 1 food</button><button class="btn ghost" data-next>Cancel</button>');
+      break;
+    case 'served':
+      good = true;
+      html = wrapRes(banner('#15803D', ICON_OK, 'FOOD GIVEN', (p.food - p.foodUsed) + ' of ' + p.food + ' left on this pass'), passCard(p), NEXT);
+      break;
+    case 'nofood':
+      html = wrapRes(banner('#D7141C', ICON_X, 'NO FOOD', 'This pass has no food coupons'), passCard(p), NEXT);
+      break;
+    case 'foodused':
+      html = wrapRes(banner('#D7141C', ICON_X, 'ALL FOOD USED', p.food + ' of ' + p.food + ' already given'), passCard(p), NEXT);
+      break;
+    default:
+      html = wrapRes(banner('#D7141C', ICON_X, 'NOT FOUND', 'This QR is not from this app, or the ID is wrong'), '', NEXT);
+  }
+  v.innerHTML = html; buzz(good); show('result');
+  Array.prototype.forEach.call(v.querySelectorAll('[data-next]'), function(b){ b.onclick = function(){ show('scan'); }; });
+  if ($('confirmIn')) $('confirmIn').onclick = function(){
+    busy(true);
+    api('checkin', { code: lastCode }).then(function(r){ result(r.state, r.pass); }).catch(function(e){ toast(e.message, true); }).then(function(){ busy(false); });
+  };
+  if ($('foodStep')) $('foodStep').onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    foodCount = Math.max(1, Math.min(p.food - p.foodUsed, foodCount + (+b.dataset.d)));
+    $('foodN').textContent = foodCount; $('giveFood').textContent = 'Give ' + foodCount + ' food';
+  };
+  if ($('giveFood')) $('giveFood').onclick = function(){
+    busy(true);
+    api('food', { code: lastCode, count: foodCount }).then(function(r){ result(r.state, r.pass); }).catch(function(e){ toast(e.message, true); }).then(function(){ busy(false); });
+  };
+}
+var foodCount = 1;
+
+/* ---------- start ---------- */
+if (S.pin && S.role) show(S.role === 'admin' ? 'new' : 'scan'); else show('login');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
